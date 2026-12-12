@@ -25,33 +25,33 @@ body{background:#150e0b;color:var(--ink);font-family:Manrope,system-ui,sans-seri
 header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:20px clamp(16px,3.5vw,44px);pointer-events:none;color:var(--cream)}
 .mark{pointer-events:auto;display:flex;align-items:center;gap:12px;cursor:pointer}
 .mark b{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:30px;letter-spacing:-2px;line-height:1}
-.mark span{font-size:10px;letter-spacing:.32em;text-transform:uppercase;opacity:.85}
+.mark span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
 .right{display:flex;align-items:center;gap:16px;pointer-events:auto}
-.counter{font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:.9;font-variant-numeric:tabular-nums}
-.play{all:unset;cursor:pointer;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;border:1px solid rgba(244,238,231,.5);border-radius:999px;padding:8px 14px;transition:.3s}
+.counter{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.9;font-variant-numeric:tabular-nums}
+.play{all:unset;cursor:pointer;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(244,238,231,.5);border-radius:999px;padding:8px 14px;transition:.3s}
 .play:hover,.play.on{background:var(--cream);color:var(--wine)}
 
 .nav{position:fixed;right:clamp(12px,2.2vw,30px);top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:11px;align-items:flex-end}
-.nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;color:var(--cream);font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+.nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;color:var(--cream);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
 .nav button span{opacity:0;transform:translateX(6px);transition:.3s;white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .nav button:hover span,.nav button.on span{opacity:.95;transform:none}
 .nav button i{width:7px;height:7px;border-radius:50%;border:1px solid var(--cream);transition:.35s}
 .nav button.on i{background:var(--cream);height:24px;border-radius:5px}
 
 .card{position:fixed;left:clamp(16px,3.5vw,44px);bottom:clamp(16px,4.5vh,44px);z-index:15;width:min(390px,calc(100vw - 32px));background:rgba(244,238,231,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);padding:24px 26px 20px;border-radius:4px;box-shadow:0 30px 60px -25px rgba(0,0,0,.6);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.card.hide{opacity:0;transform:translateY(26px);pointer-events:none}
+.card.hide{opacity:0;transform:translateY(26px);pointer-events:none}.ctog{all:unset;cursor:pointer;position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--wine);font-size:18px;line-height:1;transition:background .2s,transform .3s}.ctog:hover{background:rgba(139,42,36,.08)}.ctog:focus-visible{outline:2px solid var(--wine);outline-offset:2px}.card.min .ctog{transform:rotate(180deg)}.card.min>:not(.num):not(.eyebrow):not(h2):not(.style):not(.ctog){display:none}.card.min{cursor:pointer;padding-right:56px}.card.min .style{margin-bottom:0}.card.min .num{display:none}.card.min h2{margin-top:2px}
 .num{font-family:'Cormorant Garamond',serif;font-size:54px;line-height:.8;color:var(--wine);font-weight:500}
-.eyebrow{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--wine);display:flex;align-items:center;gap:10px}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--wine);display:flex;align-items:center;gap:10px}
 .eyebrow:before{content:"";width:24px;height:1px;background:var(--wine)}
 .card h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(30px,3.3vw,40px);line-height:1;margin:8px 0 4px}
 .card h2 em{font-style:italic;color:var(--wine)}
-.style{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--olive);margin-bottom:10px}
-.card p{font-size:13.2px;line-height:1.68;color:var(--muted)}
+.style{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--olive);margin-bottom:10px}
+.card p{font-size:14.5px;line-height:1.6;color:#4f3f37}
 .meta{display:flex;gap:24px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line)}
-.meta div{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.meta div{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .meta strong{display:block;font-family:'Cormorant Garamond',serif;font-size:19px;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:500;margin-top:2px}
 .tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
-.tools span{font-size:10px;border:1px solid var(--line);padding:4px 9px;border-radius:999px;color:var(--wine)}
+.tools span{font-size:11px;border:1px solid var(--line);padding:4px 9px;border-radius:999px;color:var(--wine)}
 .list{list-style:none;margin-top:8px}
 .list li{display:grid;grid-template-columns:80px 1fr;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:12.5px;line-height:1.5}
 .list li small{font-size:10.5px;color:var(--wine)}
@@ -62,14 +62,14 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:c
 .hero.hide{opacity:0}
 .hero .big{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(58px,11vw,170px);line-height:.85;color:var(--cream);text-shadow:0 10px 60px rgba(0,0,0,.6)}
 .hero .big em{color:#efb9a9;font-style:italic}
-.hero .sub{margin-top:18px;font-size:12px;letter-spacing:.6em;text-transform:uppercase;color:var(--cream);text-shadow:0 2px 20px rgba(0,0,0,.7)}
-.hero .scroll{margin-top:44px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--cream);display:flex;flex-direction:column;align-items:center;gap:10px}
+.hero .sub{margin-top:18px;font-size:13px;letter-spacing:.18em;line-height:1.6;text-transform:uppercase;color:var(--cream);text-shadow:0 2px 20px rgba(0,0,0,.7)}
+.hero .scroll{margin-top:44px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);display:flex;flex-direction:column;align-items:center;gap:10px}
 .hero .scroll:after{content:"";width:1px;height:42px;background:linear-gradient(var(--cream),transparent);animation:drip 2s infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 .title{position:fixed;left:0;right:0;top:44%;z-index:11;text-align:center;pointer-events:none;color:var(--cream);transition:opacity .8s,transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .title.hide{opacity:0;transform:translateY(20px) scale(.98)}
 .title b{display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(48px,8vw,120px);line-height:.9;text-shadow:0 8px 50px rgba(0,0,0,.65)}
-.title small{font-size:11px;letter-spacing:.5em;text-transform:uppercase;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.title small{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;text-shadow:0 2px 14px rgba(0,0,0,.8)}
 .progress{position:fixed;left:0;bottom:0;height:2px;background:var(--cream);z-index:25;width:0;opacity:.8}
 
 .loader{position:fixed;inset:0;z-index:60;background:#150e0b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .9s .2s}
@@ -80,8 +80,9 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:c
 @media (max-width:760px){
   .nav{display:none}.mark span{display:none}
   .card{padding:16px 18px 14px;bottom:12px;left:12px;width:calc(100vw - 24px)}
-  .card p{font-size:12.3px;line-height:1.55}.num{font-size:40px}
+  .card p{font-size:14px;line-height:1.55}.num{font-size:40px}
   .card .tools{display:none}
+  .hero .sub{letter-spacing:.1em;font-size:12px}
 }
 
 .links{display:flex;gap:4px;pointer-events:auto}
@@ -162,7 +163,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:c
   .gal{columns:1}
 }
 @media (prefers-reduced-motion:reduce){.panel,.pcard,.gal img{transition:none}}
-.backlink{pointer-events:auto;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;padding:8px 13px;border-radius:999px;color:var(--cream);text-decoration:none;border:1px solid rgba(244,238,231,.5)}.backlink:hover{background:var(--cream);color:var(--wine)}@media (max-width:760px){.hero .sub{letter-spacing:.28em;font-size:10.5px;padding:0 18px;line-height:1.8}}</style>
+.backlink{pointer-events:auto;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;padding:8px 13px;border-radius:999px;color:var(--cream);text-decoration:none;border:1px solid rgba(244,238,231,.5)}.backlink:hover{background:var(--cream);color:var(--wine)}@media (max-width:760px){.hero .sub{letter-spacing:.28em;font-size:10.5px;padding:0 18px;line-height:1.8}}</style>
 </head>
 <body>
 <div class="loader"><b>DH</b><div class="bar"><i id="lbar"></i></div><p class="loader-help" id="loader-help" role="status">Preparing the immersive tour…</p><a class="backlink" href="./#work">Browse projects instead →</a><noscript><p class="loader-help">The immersive tour requires JavaScript. You can still return to the portfolio.</p></noscript></div>
@@ -249,28 +250,25 @@ function roomGeometry(aspect){
   return {g,Wb:Wp,Hb:Hp};
 }
 const shader={
-  uniforms:{map:{value:null},fade:{value:1}},
+  uniforms:{map:{value:null},fade:{value:1},feather:{value:0}},
   vertexShader:`varying vec2 vUv; void main(){vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-  fragmentShader:`uniform sampler2D map; uniform float fade; varying vec2 vUv;
+  fragmentShader:`uniform sampler2D map; uniform float fade, feather; varying vec2 vUv;
     void main(){ vec2 c=clamp(vUv,0.002,0.998); vec3 col=texture2D(map,c).rgb;
       vec2 o=max(vec2(0.),max(-vUv,vUv-1.)); float out_=clamp(length(o)*3.,0.,1.);
-      col=mix(col,col*.55,out_); gl_FragColor=vec4(col*fade,1.);
+      col=mix(col,col*.55,out_);
+      float a=feather>0.?smoothstep(0.,feather,vUv.y)*smoothstep(0.,feather,1.-vUv.y):1.;
+      gl_FragColor=vec4(col*fade,a);
     }`
 };
 function makeWorld(){
   const scene=new THREE.Scene(); scene.background=new THREE.Color('#150e0b');
   const cam=new THREE.PerspectiveCamera(50,1,.05,100);
-  const mat=new THREE.ShaderMaterial({uniforms:THREE.UniformsUtils.clone(shader.uniforms),vertexShader:shader.vertexShader,fragmentShader:shader.fragmentShader,side:THREE.DoubleSide});
+  const mat=new THREE.ShaderMaterial({uniforms:THREE.UniformsUtils.clone(shader.uniforms),vertexShader:shader.vertexShader,fragmentShader:shader.fragmentShader,side:THREE.DoubleSide,transparent:true});
   const mesh=new THREE.Mesh(new THREE.BufferGeometry(),mat); scene.add(mesh);
   const bmat=new THREE.ShaderMaterial({uniforms:{map:mat.uniforms.map},vertexShader:shader.vertexShader,
-    fragmentShader:`uniform sampler2D map; varying vec2 vUv; void main(){ vec3 c=vec3(0.); for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++){ c+=texture2D(map,vUv+vec2(float(i),float(j))*.018,4.).rgb; } gl_FragColor=vec4(c/25.*.42,1.); }`});
+    fragmentShader:`uniform sampler2D map; varying vec2 vUv; void main(){ vec3 c=vec3(0.); for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++){ c+=texture2D(map,vUv+vec2(float(i),float(j))*.018,4.).rgb; } gl_FragColor=vec4(c/25.*.58,1.); }`});
   const back=new THREE.Mesh(new THREE.PlaneGeometry(1,1),bmat); scene.add(back);
-  const P=260, pg=new THREE.BufferGeometry(), pa=new Float32Array(P*3);
-  for(let i=0;i<P;i++){const z=-1.5-Math.random()*(D-2.5);pa[i*3]=(Math.random()-.5)*z*-1.6;pa[i*3+1]=(Math.random()-.5)*z*-1.0;pa[i*3+2]=z;}
-  pg.setAttribute('position',new THREE.BufferAttribute(pa,3));
-  const dust=new THREE.Points(pg,new THREE.PointsMaterial({color:'#ffe2b8',size:.035,transparent:true,opacity:.45,depthWrite:false,blending:THREE.AdditiveBlending}));
-  scene.add(dust);
-  return {scene,cam,mat,mesh,dust,back,idx:-1,Wb:1,Hb:1,aspect:1.7};
+  return {scene,cam,mat,mesh,back,idx:-1,Wb:1,Hb:1,aspect:1.7};
 }
 const worlds=[makeWorld(),makeWorld()];
 const geoCache=new Map();
@@ -313,7 +311,9 @@ function placeCam(w,s,mx,my,t){
   const vhCover=Math.min(Hp,Wp/sa);                 // half-height that exactly covers the screen
   const zoom=1.06+.12*THREE.MathUtils.smootherstep(e,-.2,1.3);
   // never zoom so far that the picture gets soft or loses most of the room; show a blurred backdrop instead
-  const vmin=Math.max(.74*Hp,.6*Wp/sa)/(1+(zoom-1)*.5);
+  const portrait=sa<.85;
+  const vmin=portrait?Hp/.58:Math.max(.74*Hp,.6*Wp/sa)/(1+(zoom-1)*.5);
+  w.mat.uniforms.feather.value=portrait?.05:0;
   const vh=Math.max(vhCover/zoom,vmin), vw=vh*sa;
   const rx=Math.max(0,Wp-vw), ry=Math.max(0,Hp-vh);  // free room to pan without leaving the picture
   const dir=(w.idx%2?1:-1);
@@ -322,6 +322,7 @@ function placeCam(w,s,mx,my,t){
   cam.position.set(THREE.MathUtils.clamp(px,-rx,rx),THREE.MathUtils.clamp(py,-ry,ry),0);
   cam.fov=2*Math.atan(vh/D)*180/Math.PI; cam.aspect=sa; cam.near=.1; cam.far=D*3; cam.updateProjectionMatrix();
   cam.rotation.set(0,0,0);
+  if(portrait){const W=innerWidth,H=innerHeight;cam.setViewOffset(W,H,0,Math.round(H*.07),W,H);} else cam.clearViewOffset();
 }
 // ---------- scroll ----------
 const PER=78, HERO=55, OUT=90; // vh
@@ -346,6 +347,10 @@ addEventListener('touchstart',()=>{if(playing){playing=false;playBtn.classList.r
 let tmx=0,tmy=0,mx=0,my=0;
 addEventListener('pointermove',e=>{tmx=e.clientX/innerWidth-.5;tmy=e.clientY/innerHeight-.5;});
 let cardKey='', sm=0, lastC=-1;
+// project card: collapsed by default on phones, expanded on larger screens; the visitor's choice is kept between projects
+let cardOpen=!matchMedia('(max-width:760px)').matches;
+function syncCard(){card.classList.toggle('min',!cardOpen);const b=card.querySelector('.ctog');if(b){b.setAttribute('aria-expanded',cardOpen);b.setAttribute('aria-label',cardOpen?'Hide project details':'Show project details');}}
+card.addEventListener('click',e=>{if(e.target.closest('.ctog')||(card.classList.contains('min')&&!e.target.closest('a'))){cardOpen=!cardOpen;syncCard();}});
 
 // ---------- loop ----------
 const clock=new THREE.Clock();
@@ -370,7 +375,7 @@ function loop(){
   if(c!==lastC){lastC=c;prune(c);}
   setWorld(worlds[0],c);
   const T0=.72, m=c<N-1?THREE.MathUtils.smoothstep(f,T0,1):0;    // transition amount
-  placeCam(worlds[0],f*(1/T0),mx,my,t); worlds[0].dust.rotation.z=t*.01; worlds[1].dust.rotation.z=-t*.01;
+  placeCam(worlds[0],f*(1/T0),mx,my,t);
   renderer.setRenderTarget(rtA); renderer.render(worlds[0].scene,worlds[0].cam);
   if(m>0){ setWorld(worlds[1],c+1); placeCam(worlds[1],-.2+m*.2,mx,my,t); renderer.setRenderTarget(rtB); renderer.render(worlds[1].scene,worlds[1].cam); }
   comp.uniforms.m.value=m;
@@ -381,8 +386,8 @@ function loop(){
   hero.classList.toggle('hide',vh>HERO*.6);
   const end=vh>HERO+N*PER-20;
   const key=end?'contact':S.pj;
-  if(key!==cardKey){cardKey=key;card.classList.add('hide');setTimeout(()=>{card.innerHTML=end?CONTACT:PROJ[S.pj].html;},350);}
-  const showCard=vh>HERO*.6 && (end || (S.k<=2 && !mobile()) || (S.k===1 && f<.6));
+  if(key!==cardKey){cardKey=key;card.classList.add('hide');setTimeout(()=>{card.innerHTML=(end?CONTACT:PROJ[S.pj].html)+'<button class="ctog" type="button" aria-label="Show project details">⌄</button>';syncCard();},350);}
+  const showCard=vh>HERO*.6 && (end || (cardOpen && !end) || S.k<=2);
   card.classList.toggle('hide',!showCard);
   const showTitle=S.first&&f<.45&&vh>HERO*.7&&!end;
   if(showTitle){tbig.textContent=PROJ[S.pj].label;tsub.textContent=PROJ[S.pj].n+' · '+PROJ[S.pj].sub;}
