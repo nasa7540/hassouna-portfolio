@@ -1,0 +1,38 @@
+/* Hassouna's identity on top of the clean layout: burgundy, olive, warm paper, serif headings, DH monogram */
+:root{--paper:#fbf8f3;--paper2:#f3ede4;--ink:#2b1f1a;--muted:#6f6158;--wine:#8b2a24;--wine-dark:#6e1f1a;--olive:#6b6f3f;--line:#e2d8cb;--serif:'Cormorant Garamond',Georgia,'Times New Roman',serif}
+button:focus-visible,a:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+::selection{background:#ecd3cf}
+em{color:var(--wine);font-style:italic}
+.welcome{background:var(--paper2)}
+.welcome h1,.section-head h2,.about-copy h2,.contact h2,.closer h2,.detail-info h2,.detail-content .h1{font-family:var(--serif);font-weight:500;letter-spacing:-.02em}
+.welcome h1{font-size:clamp(60px,7vw,96px);line-height:1}
+.section-head h2,.about-copy h2,.contact h2,.closer h2{font-size:clamp(44px,5vw,66px);line-height:1.02}
+.detail-info h2,.detail-content .h1{font-size:clamp(44px,4.6vw,64px);line-height:1.02}
+.facts strong,.meta strong{font-family:var(--serif);font-weight:500}
+.primary,.outline{background:var(--wine);border-color:var(--wine);color:#fff}
+.primary:hover{background:var(--wine-dark);border-color:var(--wine-dark)}
+.outline{background:transparent;color:var(--wine);border-color:var(--wine)}
+.outline:hover{background:var(--wine);color:#fff}
+.text-link,.contact-link,.next-projects button{color:var(--wine)}
+.closer>.text-link{color:#e9b4a6}
+.closer{background:#1f1714}
+.room-control{background:#2c211c}
+.viewer{background:#1a1310}
+.viewer-progress i{background:#e9b4a6}
+.thumbnails button.active{border-color:#e9b4a6}
+.filters button.active,.project-card:hover .arrow{background:var(--ink)}
+.style,.eyebrow,.detail-info .num{color:var(--wine)}
+footer{background:var(--paper2)}
+/* monogram */
+.monogram{font:500 30px/1 var(--serif);letter-spacing:-5px;color:var(--ink);padding-right:6px}
+.monogram span{font-style:italic}
+.monogram i{color:var(--wine);font-style:normal;letter-spacing:0;margin-left:3px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .monogram{font-size:28px}
+/* keep the hero photo at its real size until high-resolution renders arrive */
+.hero-photo{width:min(1100px,calc(100% - 96px));border-radius:var(--radius);margin:0 auto 56px}
+/* contact: heading and details side by side, aligned at the top */
+.contact-layout{align-items:start}
+.contact h2{margin-top:-6px}
+.close:focus:not(:focus-visible){outline:none}
+@media(max-width:700px){.hero-photo{width:calc(100% - 32px);margin-bottom:40px;border-radius:18px}.welcome h1{font-size:54px}.section-head h2,.about-copy h2,.contact h2,.closer h2{font-size:40px}}

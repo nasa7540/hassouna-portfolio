@@ -1,0 +1,6 @@
+/r/*
+  Cache-Control: public, max-age=2592000, immutable
+/models/*
+  Cache-Control: public, max-age=2592000, immutable
+/js/*
+  Cache-Control: public, max-age=86400
