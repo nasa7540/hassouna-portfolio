@@ -76,7 +76,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:c
 .loader b{font-family:'Cormorant Garamond',serif;font-size:64px;color:var(--cream);font-weight:500;letter-spacing:-3px}
 .loader .bar{width:160px;height:1px;background:rgba(244,238,231,.2);overflow:hidden}
 .loader .bar i{display:block;height:100%;width:0;background:var(--cream);transition:width .3s}
-.loaded .loader{opacity:0;pointer-events:none}
+.loaded .loader{opacity:0;pointer-events:none;visibility:hidden}.loader-help{color:var(--cream);font-size:13px;line-height:1.6;text-align:center;max-width:300px;padding:0 16px}.loader .backlink{font-size:12px;letter-spacing:.08em;text-transform:none}
 @media (max-width:760px){
   .nav{display:none}.mark span{display:none}
   .card{padding:16px 18px 14px;bottom:12px;left:12px;width:calc(100vw - 24px)}
@@ -165,7 +165,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:c
 .backlink{pointer-events:auto;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;padding:8px 13px;border-radius:999px;color:var(--cream);text-decoration:none;border:1px solid rgba(244,238,231,.5)}.backlink:hover{background:var(--cream);color:var(--wine)}@media (max-width:760px){.hero .sub{letter-spacing:.28em;font-size:10.5px;padding:0 18px;line-height:1.8}}</style>
 </head>
 <body>
-<div class="loader"><b>DH</b><div class="bar"><i id="lbar"></i></div></div>
+<div class="loader"><b>DH</b><div class="bar"><i id="lbar"></i></div><p class="loader-help" id="loader-help" role="status">Preparing the immersive tour…</p><a class="backlink" href="./#work">Browse projects instead →</a><noscript><p class="loader-help">The immersive tour requires JavaScript. You can still return to the portfolio.</p></noscript></div>
 <canvas id="gl"></canvas>
 <div class="vig"></div>
 <div id="track"></div>
@@ -193,6 +193,9 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:c
   <div class="wbar"><button id="wprev" aria-label="Previous stop">←</button><div class="wcap" id="wcap"></div><button id="wnext" aria-label="Next stop">→</button></div>
 </div>
 
+<script>
+(function(){var help=document.getElementById("loader-help");var canvas=document.getElementById("gl");function unavailable(){if(!document.body.classList.contains("loaded"))help.textContent="The immersive tour could not load. Browse the project gallery instead."; }setTimeout(function(){if(!document.body.classList.contains("loaded"))help.textContent="This is taking longer than expected. You can browse the project gallery instead.";},10000);window.addEventListener("error",unavailable);canvas.addEventListener("webglcontextlost",function(){document.body.classList.remove("loaded");unavailable();});})();
+</script>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
 </script>
@@ -219,8 +222,9 @@ SCENES.forEach((s,i)=>{s.k=SCENES.slice(0,i+1).filter(x=>x.pj===s.pj).length;s.o
 // ---------- renderer ----------
 const mobile=()=>innerWidth<760;
 const canvas=document.getElementById('gl');
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
+const compactDevice=mobile()||matchMedia("(pointer: coarse)").matches;
+const renderer=new THREE.WebGLRenderer({canvas,antialias:!compactDevice,powerPreference:compactDevice?"low-power":"default"});
+renderer.setPixelRatio(Math.min(devicePixelRatio,compactDevice?1:1.75));
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 const F=52*Math.PI/180, TV=Math.tan(F/2), D=10, K=.42;
 
