@@ -76,7 +76,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:c
 .loader b{font-family:'Cormorant Garamond',serif;font-size:64px;color:var(--cream);font-weight:500;letter-spacing:-3px}
 .loader .bar{width:160px;height:1px;background:rgba(244,238,231,.2);overflow:hidden}
 .loader .bar i{display:block;height:100%;width:0;background:var(--cream);transition:width .3s}
-.loaded .loader{opacity:0;pointer-events:none;visibility:hidden}.loader-help{color:var(--cream);font-size:13px;line-height:1.6;text-align:center;max-width:300px;padding:0 16px}.loader .backlink{font-size:12px;letter-spacing:.08em;text-transform:none}
+.loaded .loader{opacity:0;pointer-events:none;visibility:hidden}.failed .loader{opacity:1;visibility:visible;pointer-events:auto}.failed .loader .bar{display:none}.gnotice{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:30;background:rgba(244,238,231,.92);color:var(--ink);font-size:12px;letter-spacing:.06em;padding:8px 14px;border-radius:999px;box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}.gnotice[hidden]{display:none}.loader-help{color:var(--cream);font-size:13px;line-height:1.6;text-align:center;max-width:300px;padding:0 16px}.loader .backlink{font-size:12px;letter-spacing:.08em;text-transform:none}
 @media (max-width:760px){
   .nav{display:none}.mark span{display:none}
   .card{padding:16px 18px 14px;bottom:12px;left:12px;width:calc(100vw - 24px)}
@@ -166,7 +166,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:c
 </head>
 <body>
 <div class="loader"><b>DH</b><div class="bar"><i id="lbar"></i></div><p class="loader-help" id="loader-help" role="status">Preparing the immersive tour…</p><a class="backlink" href="./#work">Browse projects instead →</a><noscript><p class="loader-help">The immersive tour requires JavaScript. You can still return to the portfolio.</p></noscript></div>
-<canvas id="gl"></canvas>
+<canvas id="gl"></canvas><div class="gnotice" id="gnotice" role="status" hidden>Reconnecting graphics…</div>
 <div class="vig"></div>
 <div id="track"></div>
 <header>
@@ -194,13 +194,20 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:c
 </div>
 
 <script>
-(function(){var help=document.getElementById("loader-help");var canvas=document.getElementById("gl");function unavailable(){if(!document.body.classList.contains("loaded"))help.textContent="The immersive tour could not load. Browse the project gallery instead."; }setTimeout(function(){if(!document.body.classList.contains("loaded"))help.textContent="This is taking longer than expected. You can browse the project gallery instead.";},10000);window.addEventListener("error",unavailable);canvas.addEventListener("webglcontextlost",function(){document.body.classList.remove("loaded");unavailable();});})();
+(function(){
+  var help=document.getElementById('loader-help');
+  window.__tourFail=function(msg){document.body.classList.remove('loaded');document.body.classList.add('failed');help.textContent=msg;};
+  setTimeout(function(){if(!window.__tourBooted&&!document.body.classList.contains('failed'))help.textContent='This is taking longer than expected. You can browse the project gallery instead.';},10000);
+  // module scripts have run (or failed to load) by DOMContentLoaded
+  document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){if(!window.__tourBooted)window.__tourFail('The immersive tour could not load on this device or connection. You can still browse every project in the gallery.');},50);});
+})();
 </script>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
 </script>
 <script type="module">
 import * as THREE from 'three';
+window.__tourBooted=true;
 const SCENES=[{"f":"r/s000.jpg","a":1.8092,"pj":"villa-01"},{"f":"r/s001.jpg","a":0.9039,"pj":"villa-01"},{"f":"r/s002.jpg","a":1.7915,"pj":"villa-01"},{"f":"r/s003.jpg","a":1.7771,"pj":"villa-01"},{"f":"r/s004.jpg","a":1.8092,"pj":"villa-01"},{"f":"r/s005.jpg","a":0.9039,"pj":"villa-01"},{"f":"r/s006.jpg","a":1.7828,"pj":"villa-01"},{"f":"r/s007.jpg","a":1.7713,"pj":"villa-01"},{"f":"r/s008.jpg","a":1.8092,"pj":"villa-01"},{"f":"r/s009.jpg","a":0.9039,"pj":"villa-01"},{"f":"r/s010.jpg","a":1.7828,"pj":"villa-01"},{"f":"r/s011.jpg","a":1.7713,"pj":"villa-01"},{"f":"r/s012.jpg","a":1.8092,"pj":"villa-01"},{"f":"r/s013.jpg","a":0.9009,"pj":"villa-01"},{"f":"r/s014.jpg","a":1.7915,"pj":"villa-01"},{"f":"r/s015.jpg","a":1.7771,"pj":"villa-01"},{"f":"r/s016.jpg","a":1.8092,"pj":"villa-01"},{"f":"r/s017.jpg","a":0.9039,"pj":"villa-01"},{"f":"r/s018.jpg","a":1.7828,"pj":"villa-01"},{"f":"r/s019.jpg","a":1.7713,"pj":"villa-01"},{"f":"r/s020.jpg","a":1.8092,"pj":"villa-01"},{"f":"r/s021.jpg","a":0.9039,"pj":"villa-01"},{"f":"r/s022.jpg","a":1.7828,"pj":"villa-01"},{"f":"r/s023.jpg","a":1.7713,"pj":"villa-01"},{"f":"r/s024.jpg","a":1.8092,"pj":"villa-01"},{"f":"r/s025.jpg","a":0.9039,"pj":"villa-01"},{"f":"r/s026.jpg","a":1.7828,"pj":"villa-01"},{"f":"r/s027.jpg","a":1.7713,"pj":"villa-01"},{"f":"r/s028.jpg","a":0.9098,"pj":"villa-02"},{"f":"r/s029.jpg","a":1.7828,"pj":"villa-02"},{"f":"r/s030.jpg","a":1.8092,"pj":"villa-02"},{"f":"r/s031.jpg","a":0.9039,"pj":"villa-02"},{"f":"r/s032.jpg","a":1.7828,"pj":"villa-02"},{"f":"r/s033.jpg","a":1.7713,"pj":"villa-02"},{"f":"r/s034.jpg","a":0.6634,"pj":"villa-02"},{"f":"r/s035.jpg","a":1.134,"pj":"villa-02"},{"f":"r/s036.jpg","a":0.9039,"pj":"villa-02"},{"f":"r/s037.jpg","a":1.7713,"pj":"villa-02"},{"f":"r/s038.jpg","a":1.7713,"pj":"villa-02"},{"f":"r/s039.jpg","a":1.8062,"pj":"villa-02"},{"f":"r/s040.jpg","a":1.8676,"pj":"villa-02"},{"f":"r/s041.jpg","a":0.885,"pj":"villa-02"},{"f":"r/s042.jpg","a":1.8122,"pj":"villa-02"},{"f":"r/s043.jpg","a":1.8092,"pj":"villa-02"},{"f":"r/s044.jpg","a":0.9039,"pj":"villa-02"},{"f":"r/s045.jpg","a":1.7713,"pj":"villa-02"},{"f":"r/s046.jpg","a":1.7713,"pj":"villa-02"},{"f":"r/s047.jpg","a":1.8092,"pj":"villa-02"},{"f":"r/s048.jpg","a":0.9046,"pj":"villa-02"},{"f":"r/s049.jpg","a":1.7857,"pj":"villa-02"},{"f":"r/s050.jpg","a":1.7713,"pj":"villa-02"},{"f":"r/s051.jpg","a":1.8092,"pj":"villa-02"},{"f":"r/s052.jpg","a":0.9046,"pj":"villa-02"},{"f":"r/s053.jpg","a":1.7828,"pj":"villa-02"},{"f":"r/s054.jpg","a":1.7713,"pj":"villa-02"},{"f":"r/s055.jpg","a":1.8092,"pj":"villa-02"},{"f":"r/s056.jpg","a":0.9046,"pj":"villa-02"},{"f":"r/s057.jpg","a":1.7828,"pj":"villa-02"},{"f":"r/s058.jpg","a":1.7713,"pj":"villa-02"},{"f":"r/s059.jpg","a":1.8395,"pj":"villa-02"},{"f":"r/s060.jpg","a":0.9039,"pj":"villa-02"},{"f":"r/s061.jpg","a":1.7915,"pj":"villa-02"},{"f":"r/s062.jpg","a":1.8092,"pj":"villa-02"},{"f":"r/s063.jpg","a":1.7945,"pj":"villa-03"},{"f":"r/s064.jpg","a":0.9068,"pj":"villa-03"},{"f":"r/s065.jpg","a":1.7713,"pj":"villa-03"},{"f":"r/s066.jpg","a":1.8092,"pj":"villa-03"},{"f":"r/s067.jpg","a":0.9039,"pj":"villa-03"},{"f":"r/s068.jpg","a":1.7857,"pj":"villa-03"},{"f":"r/s069.jpg","a":1.7713,"pj":"villa-03"},{"f":"r/s070.jpg","a":0.9076,"pj":"villa-03"},{"f":"r/s071.jpg","a":1.8092,"pj":"villa-03"},{"f":"r/s072.jpg","a":1.7828,"pj":"villa-03"},{"f":"r/s073.jpg","a":1.7713,"pj":"villa-03"},{"f":"r/s074.jpg","a":0.9098,"pj":"villa-03"},{"f":"r/s075.jpg","a":1.7945,"pj":"villa-03"},{"f":"r/s076.jpg","a":1.7945,"pj":"villa-03"},{"f":"r/s077.jpg","a":0.9083,"pj":"villa-03"},{"f":"r/s078.jpg","a":1.7771,"pj":"villa-03"},{"f":"r/s079.jpg","a":0.9076,"pj":"villa-03"},{"f":"r/s080.jpg","a":1.7771,"pj":"villa-03"},{"f":"r/s081.jpg","a":1.7945,"pj":"villa-03"},{"f":"r/s082.jpg","a":0.9076,"pj":"villa-03"},{"f":"r/s083.jpg","a":1.7771,"pj":"villa-03"},{"f":"r/s084.jpg","a":0.9068,"pj":"chalet"},{"f":"r/s085.jpg","a":1.7945,"pj":"chalet"},{"f":"r/s086.jpg","a":1.76,"pj":"chalet"},{"f":"r/s087.jpg","a":0.9039,"pj":"chalet"},{"f":"r/s088.jpg","a":1.7915,"pj":"chalet"},{"f":"r/s089.jpg","a":1.4512,"pj":"chalet"},{"f":"r/s090.jpg","a":1.7945,"pj":"chalet"},{"f":"r/s091.jpg","a":1.8062,"pj":"chalet"},{"f":"r/s092.jpg","a":2.1869,"pj":"chalet"},{"f":"r/s093.jpg","a":1.7945,"pj":"chalet"},{"f":"r/s094.jpg","a":0.9068,"pj":"chalet"},{"f":"r/s095.jpg","a":1.8062,"pj":"chalet"},{"f":"r/s096.jpg","a":1.7945,"pj":"chalet"},{"f":"r/s097.jpg","a":1.7945,"pj":"chalet"},{"f":"r/s098.jpg","a":0.9068,"pj":"chalet"},{"f":"r/s099.jpg","a":1.8062,"pj":"chalet"},{"f":"r/s100.jpg","a":1.7828,"pj":"chalet"},{"f":"r/s101.jpg","a":1.8092,"pj":"sewing"},{"f":"r/s102.jpg","a":0.9039,"pj":"sewing"},{"f":"r/s103.jpg","a":1.5131,"pj":"sewing"},{"f":"r/s104.jpg","a":1.7713,"pj":"sewing"},{"f":"r/s105.jpg","a":1.7945,"pj":"awj"},{"f":"r/s106.jpg","a":1.8644,"pj":"awj"},{"f":"r/s107.jpg","a":1.8487,"pj":"awj"},{"f":"r/s108.jpg","a":1.7886,"pj":"awj"},{"f":"r/s109.jpg","a":1.7857,"pj":"awj"},{"f":"r/s110.jpg","a":1.6224,"pj":"awj"},{"f":"r/s111.jpg","a":1.8333,"pj":"awj"},{"f":"r/s112.jpg","a":1.8613,"pj":"awj"},{"f":"r/s113.jpg","a":1.8487,"pj":"awj"},{"f":"r/s114.jpg","a":1.7828,"pj":"awj"},{"f":"r/s115.jpg","a":1.7886,"pj":"sara"},{"f":"r/s116.jpg","a":1.7886,"pj":"sara"},{"f":"r/s117.jpg","a":1.8333,"pj":"sara"},{"f":"r/s118.jpg","a":1.855,"pj":"sara"},{"f":"r/s119.jpg","a":1.8487,"pj":"sara"},{"f":"r/s120.jpg","a":1.7828,"pj":"sara"}];
 const tools4='<div class="tools"><span>AutoCAD</span><span>SketchUp</span><span>V-Ray</span><span>Photoshop</span></div>';
 const PROJ={
@@ -223,8 +230,14 @@ SCENES.forEach((s,i)=>{s.k=SCENES.slice(0,i+1).filter(x=>x.pj===s.pj).length;s.o
 const mobile=()=>innerWidth<760;
 const canvas=document.getElementById('gl');
 const compactDevice=mobile()||matchMedia("(pointer: coarse)").matches;
-const renderer=new THREE.WebGLRenderer({canvas,antialias:!compactDevice,powerPreference:compactDevice?"low-power":"default"});
-renderer.setPixelRatio(Math.min(devicePixelRatio,compactDevice?1:1.75));
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:!compactDevice,powerPreference:compactDevice?"low-power":"default"});}
+catch(e){window.__tourFail('Your browser could not start 3D graphics. You can still browse every project in the gallery.');throw e;}
+// resolution steps: start sharp, step down automatically if frames drop
+const DPR_STEPS=compactDevice?[1.5,1.25,1]:[1.75,1.35,1]; let dprI=0;
+const curDpr=()=>Math.min(devicePixelRatio,DPR_STEPS[dprI]);
+renderer.setPixelRatio(curDpr());
+window.__tourStats={dpr:curDpr(),fps:0,steps:0};
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 const F=52*Math.PI/180, TV=Math.tan(F/2), D=10, K=.42;
 
@@ -336,9 +349,18 @@ let cardKey='', sm=0, lastC=-1;
 
 // ---------- loop ----------
 const clock=new THREE.Clock();
-let paused=false;
+let paused=false, ctxLost=false, lostTimer=0, fFrames=0, fT0=performance.now();
+const gnotice=document.getElementById('gnotice');
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();ctxLost=true;gnotice.hidden=false;clearTimeout(lostTimer);
+  lostTimer=setTimeout(()=>{if(ctxLost){gnotice.hidden=true;window.__tourFail('Graphics stopped on this device. You can still browse every project in the gallery.');}},8000);});
+canvas.addEventListener('webglcontextrestored',()=>{ctxLost=false;clearTimeout(lostTimer);gnotice.hidden=true;document.body.classList.remove('failed');document.body.classList.add('loaded');
+  for(const [,o] of tex) o.t.needsUpdate=true; for(const w of worlds) w.mat.needsUpdate=true; resize();});
+function govern(now){fFrames++; if(now-fT0<2000) return; if(now-fT0>4000){fFrames=0;fT0=now;return;} const fps=fFrames*1000/(now-fT0); fFrames=0; fT0=now; window.__tourStats.fps=Math.round(fps);
+  if(fps<40&&dprI<DPR_STEPS.length-1&&!document.hidden){dprI++;renderer.setPixelRatio(curDpr());resize();window.__tourStats.dpr=curDpr();window.__tourStats.steps++;}}
 function loop(){
+  if(ctxLost){requestAnimationFrame(loop);return;}
   if(paused){clock.getDelta();requestAnimationFrame(loop);return;}
+  govern(performance.now());
   const dt=Math.min(clock.getDelta(),.05), t=clock.elapsedTime;
   if(playing){scrollBy(0,innerHeight*0.0045*60*dt*1.0); if(vhNow()>=TOTAL-1){playing=false;playBtn.classList.remove('on');playBtn.textContent='▶ Tour';}}
   const target=Math.max(0,(vhNow()-HERO)/PER);           // continuous scene position
