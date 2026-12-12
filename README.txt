@@ -1,5 +1,11 @@
-Hassouna Ahmed Babrish — Portfolio v5
+Hassouna Ahmed Babrish — Interior Design Portfolio
+Live: https://nasa7540.github.io/hassouna-portfolio/
 
-Open index.html with the accompanying files in the same directory, or publish the contents of this folder to a static hosting service. No npm install or build step is necessary. The main site works without external libraries, fonts or a WebGL connection.
+Static site, no build step.
+- index.html / app.js / data.js / style.css + apple-web.css + brand.css: main portfolio (fast, no WebGL).
+- tour.html: optional immersive tour (loads three.js only on that page).
+- r/: renders. og.jpg: 1200x630 share image.
 
-The site retains all 121 original JPEG renders, all seven original project descriptions and the original biography and contact details. The new visual tour is a full-image gallery with play/pause, thumbnails, keyboard controls and swipe gestures. It is not a free-roaming 3D model. The original models/ and js/walk.js files have been retained for possible future 3D integration, but are not used by the current interface.
+Technical package (working drawings, sections, BOQs, materials):
+put files in d/<project-id>/ and list them in DOCS inside data.js. The section appears on that project automatically.
+3D walkthroughs: baked .glb models go in models/ (see models/README.txt).
