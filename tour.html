@@ -45,6 +45,7 @@ button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .layer.pan{right:auto;height:100%;object-fit:cover;object-position:50% 50%;transform:translate3d(var(--p0,0),0,0);animation:pan var(--dur,6000ms) cubic-bezier(.45,.05,.55,.95) both}
 @keyframes pan{from{transform:translate3d(var(--p0,0),0,0)}to{transform:translate3d(var(--p1,0),0,0)}}
 .stage.contain .layer.pan{width:100%!important;right:0}
+.layer.fit{object-fit:contain;transform:none}
 .stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 62%,rgba(10,7,6,.38) 100%);z-index:1}
 
 /* title and end cards: on black, never over the renders */
@@ -184,7 +185,9 @@ const srcset=f=>`r/t/${f}.jpg 720w, r/m/${f}.jpg 1280w, r/${f}.jpg 1920w`;
 // pick the image width a cover-fit frame actually needs at this screen size
 const sizes=()=>{const r=stage.getBoundingClientRect();return Math.ceil(Math.max(r.width,r.height*16/9))+'px';};
 let i=0, playing=false, started=false, front=$('la'), back=$('lb'), token=0, flip=1;
-$('runtime').textContent=(()=>{const s=Math.round(S.reduce((a,x)=>a+hold(x),0)/1000);return Math.floor(s/60)+':'+pad(s%60);})();
+// running time = what the film actually plays: every scene's progress bar runs hold + fade
+function runtime(){const s=Math.round(S.reduce((a,x)=>a+hold(x)+FADE(),0)/1000);$('runtime').textContent=Math.floor(s/60)+':'+pad(s%60);}
+runtime();phone.addEventListener('change',runtime);reduce.addEventListener('change',runtime);
 
 // segments: one per scene, a wider gap between projects
 // per-scene progress; the whole strip is one tap target (keyboard users have the arrow keys and buttons)
@@ -208,7 +211,9 @@ function setPlay(on){playing=on;body.classList.toggle('paused',!on);$('play').se
 
 function load(img,s){img.sizes=sizes();img.srcset=srcset(s.f);img.src=`r/m/${s.f}.jpg`;img.alt=`${P[s.pi].name} — ${s.room}`;img.style.setProperty('--fx',s.fx+'%');
   return (img.decode?img.decode():new Promise((ok,no)=>{img.onload=ok;img.onerror=no;})).catch(()=>new Promise((ok,no)=>{if(img.complete&&img.naturalWidth)ok();else{img.onload=ok;img.onerror=no;}}));}
-function motion(img,s){img.classList.remove('kb','pan');img.style.removeProperty('width');if(reduce.matches)return;flip=-flip;
+function motion(img,s){img.classList.remove('kb','pan','fit');img.style.removeProperty('width');
+  // reduced motion on a phone: wide rooms are shown whole and still instead of travelled across
+  if(reduce.matches){if(s.pan&&phone.matches)img.classList.add('fit');return;}flip=-flip;
   if(panning(s)){const r=stage.getBoundingClientRect(),w=Math.ceil(r.height*16/9),over=Math.max(0,w-r.width);
     // full-width lateral pass so the whole room is seen; alternates direction
     img.style.width=w+'px';img.style.setProperty('--p0',(flip>0?0:-over)+'px');img.style.setProperty('--p1',(flip>0?-over:0)+'px');
