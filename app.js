@@ -5,7 +5,7 @@ const srcset=s=>s.tg?`${thumb(s.f)} 480w, ${mid(s.f)} 900w, ${s.f} 1241w`:`${thu
 const TECHLABEL={drawings:'Plans & layouts',details:'Details & elevations',concept:'Concept & mood boards',materials:'Materials & finishes',furniture:'Furniture schedule'};
 const dims=s=>s.tg?'width="1241" height="1755"':'width="1920" height="1080"';
 const $=id=>document.getElementById(id), keys=Object.keys(PROJ), pad=n=>String(n).padStart(2,'0');
-const coverFile={'villa-01':'r/v1-24.jpg','villa-02':'r/v2-44.jpg','villa-03':'r/v3-59.jpg',sewing:'r/sew-07.jpg',awj:'r/awj-13.jpg',sara:'r/sara-01.jpg'};
+const coverFile={'villa-01':'r/v1-24.jpg','villa-02':'r/v2-44.jpg','villa-03':'r/v3-59.jpg',sewing:'r/sew-04.jpg',awj:'r/awj-13.jpg',sara:'r/sara-01.jpg'};
 const cover=Object.fromEntries(Object.entries(coverFile).map(([k,f])=>[k,SCENES.findIndex(s=>s.f===f)]));
 const TOTAL=()=>pad(keys.length);
 const group=k=>k.startsWith('villa-')?'residential':'commercial';
