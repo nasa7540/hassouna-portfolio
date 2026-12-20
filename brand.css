@@ -60,3 +60,4 @@ footer{background:var(--paper2)}
 .doc-file span{background:var(--wine);color:#fff;font-size:11px;padding:4px 7px;border-radius:6px}
 .tour-link{margin-left:4px}
 .detail-content:focus,.viewer-stage:focus{outline:none}
+.about-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.about-actions a.outline{background:transparent;color:var(--wine);text-decoration:none;display:inline-flex;align-items:center}
