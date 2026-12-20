@@ -41,7 +41,10 @@ button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .stage.contain .layer{object-fit:contain;transform:none!important;animation:none!important}
 .kb{animation:kb var(--dur,6000ms) linear both}
 @keyframes kb{from{transform:scale(var(--s0,1.03)) translate3d(var(--x0,0),0,0)}to{transform:scale(var(--s1,1.08)) translate3d(var(--x1,0),0,0)}}
-.paused .kb{animation-play-state:paused}
+.paused .kb,.paused .pan{animation-play-state:paused}
+.layer.pan{right:auto;height:100%;object-fit:cover;object-position:50% 50%;transform:translate3d(var(--p0,0),0,0);animation:pan var(--dur,6000ms) cubic-bezier(.45,.05,.55,.95) both}
+@keyframes pan{from{transform:translate3d(var(--p0,0),0,0)}to{transform:translate3d(var(--p1,0),0,0)}}
+.stage.contain .layer.pan{width:100%!important;right:0}
 .stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 62%,rgba(10,7,6,.38) 100%);z-index:1}
 
 /* title and end cards: on black, never over the renders */
@@ -70,7 +73,8 @@ button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .seg.done i::after{transform:scaleX(1);background:rgba(239,230,220,.75)}
 .seg.now i::after{animation:fill var(--dur,6000ms) linear both}
 .paused .seg.now i::after{animation-play-state:paused}
-.idle .seg.now i::after{animation:none;transform:scaleX(0)}
+.idle .seg.now i::after,.seg.now.wait i::after{animation:none;transform:scaleX(0)}
+.segs:focus-visible{outline:2px solid var(--brass);outline-offset:4px;border-radius:4px}
 @keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .cap{display:flex;align-items:baseline;gap:14px;min-width:0;white-space:nowrap}
 .cap .num{font:500 15px/1 var(--serif);color:var(--brass);font-variant-numeric:tabular-nums}
@@ -141,7 +145,7 @@ button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
   </main>
 
   <footer class="band">
-    <div class="segs" id="segs" aria-hidden="true" title="Jump to a scene"></div>
+    <div class="segs" id="segs" role="slider" tabindex="0" aria-label="Scene" aria-valuemin="1" aria-valuemax="18" aria-valuenow="1" aria-valuetext="Scene 1 of 18"></div>
     <div class="cap" id="cap" aria-live="polite"><span class="num" id="num">01</span><span class="name" id="name"></span><span class="room" id="room"></span></div>
     <div class="ctrls">
       <span class="time" id="time">01 / 18</span>
@@ -165,34 +169,50 @@ const P=[
  {key:'awj',name:'Awj · أَوْج',style:'Innovation hub',s:[['awj-01','Atrium',32],['awj-13','Collaboration lounge',50],['awj-19','Recovery pod',62]]},
  {key:'sara',name:'Sara Coffee',style:'Saudi heritage',s:[['sara-01','Coffee bar',56],['sara-03','Majlis seating',45],['sara-08','Dining hall',50]]}
 ];
-const S=P.flatMap((p,pi)=>p.s.map(([f,room,fx],j)=>({f,room,fx,pi,j})));
+// scenes whose composition only reads in full width: on portrait phones the camera travels across them
+const NARROW_OK=new Set(['v2-24','v1-03','sew-03','awj-19']);
+const S=P.flatMap((p,pi)=>p.s.map(([f,room,fx],j)=>({f,room,fx,pi,j,pan:!NARROW_OK.has(f)})));
 const $=id=>document.getElementById(id), body=document.body, stage=$('stage');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const DUR=()=>reduce.matches?5000:4500;   // seconds each scene holds after its fade-in
 const FADE=()=>reduce.matches?250:1400;
 const pad=n=>String(n).padStart(2,'0');
+const phone=matchMedia('(max-width:700px) and (orientation:portrait)');
+const panning=s=>s.pan&&phone.matches&&!reduce.matches;
+const hold=s=>panning(s)?6500:DUR();   // a lateral pass needs a little longer than a push-in
 const srcset=f=>`r/t/${f}.jpg 720w, r/m/${f}.jpg 1280w, r/${f}.jpg 1920w`;
 // pick the image width a cover-fit frame actually needs at this screen size
 const sizes=()=>{const r=stage.getBoundingClientRect();return Math.ceil(Math.max(r.width,r.height*16/9))+'px';};
 let i=0, playing=false, started=false, front=$('la'), back=$('lb'), token=0, flip=1;
-$('runtime').textContent=(()=>{const s=Math.round(S.length*DUR()/1000);return Math.floor(s/60)+':'+pad(s%60);})();
+$('runtime').textContent=(()=>{const s=Math.round(S.reduce((a,x)=>a+hold(x),0)/1000);return Math.floor(s/60)+':'+pad(s%60);})();
 
 // segments: one per scene, a wider gap between projects
 // per-scene progress; the whole strip is one tap target (keyboard users have the arrow keys and buttons)
-const segs=S.map((s,n)=>{const b=document.createElement('span');b.className='seg'+(n&&s.j===0?' gap':'');b.dataset.n=n;b.innerHTML='<i></i>';$('segs').append(b);return b;});
-$('segs').addEventListener('click',e=>{let el=e.target.closest('.seg');if(!el){const x=e.clientX;el=segs.reduce((a,b)=>{const r=b.getBoundingClientRect();return Math.abs(r.left+r.width/2-x)<Math.abs(a.getBoundingClientRect().left+a.getBoundingClientRect().width/2-x)?b:a;});}begin(false);go(+el.dataset.n,true);});
+const strip=$('segs');
+const segs=S.map((s,n)=>{const b=document.createElement('span');b.className='seg'+(n&&s.j===0?' gap':'');b.dataset.n=n;b.setAttribute('aria-hidden','true');b.innerHTML='<i></i>';strip.append(b);return b;});
+const nearest=x=>segs.reduce((a,b)=>{const c=r=>Math.abs(r.left+r.width/2-x);return c(b.getBoundingClientRect())<c(a.getBoundingClientRect())?b:a;});
+function jump(n){begin(false);closeEnd();go(n,true);}
+strip.addEventListener('click',e=>{const el=e.target.closest('.seg')||nearest(e.clientX);jump(+el.dataset.n);});
+strip.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,PageUp:3,PageDown:-3}[e.key];let n=null;
+  if(k)n=Math.max(0,Math.min(S.length-1,i+k));else if(e.key==='Home')n=0;else if(e.key==='End')n=S.length-1;
+  if(n!==null){e.preventDefault();e.stopPropagation();setPlay(false);jump(n);}});
 
 function caption(){const s=S[i],p=P[s.pi];const c=$('cap');c.classList.add('swap');
   setTimeout(()=>{$('num').textContent=pad(s.pi+1);$('name').textContent=p.name;$('room').textContent=`${s.room} · ${p.style}`;c.classList.remove('swap');},reduce.matches?0:220);
-  $('time').textContent=`${pad(i+1)} / ${S.length}`;$('prev').disabled=i===0;$('next').disabled=i===S.length-1;}
+  $('time').textContent=`${pad(i+1)} / ${S.length}`;strip.setAttribute('aria-valuenow',i+1);strip.setAttribute('aria-valuetext',`Scene ${i+1} of ${S.length}: ${p.name}, ${s.room}`);$('prev').disabled=i===0;$('next').disabled=i===S.length-1;}
 function paintSegs(){segs.forEach((b,n)=>{b.classList.toggle('done',n<i);b.classList.remove('now');b.setAttribute('aria-current',String(n===i));});
-  void segs[i].offsetWidth; segs[i].style.setProperty('--dur',DUR()+FADE()+'ms'); segs[i].classList.add('now');}
+  segs[i].style.setProperty('--dur',hold(S[i])+FADE()+'ms'); segs[i].classList.add('now','wait');}
+function startClock(n){const b=segs[n];if(!b.classList.contains('now'))return;b.classList.remove('wait');void b.offsetWidth;}
 function setPlay(on){playing=on;body.classList.toggle('paused',!on);$('play').setAttribute('aria-label',on?'Pause':'Play');
   $('playicon').innerHTML=on?'<path d="M8 5h3v14H8zM13 5h3v14h-3z"/>':'<path d="M8 5l12 7-12 7z"/>';$('cap').setAttribute('aria-live',on?'off':'polite');}
 
 function load(img,s){img.sizes=sizes();img.srcset=srcset(s.f);img.src=`r/m/${s.f}.jpg`;img.alt=`${P[s.pi].name} — ${s.room}`;img.style.setProperty('--fx',s.fx+'%');
   return (img.decode?img.decode():new Promise((ok,no)=>{img.onload=ok;img.onerror=no;})).catch(()=>new Promise((ok,no)=>{if(img.complete&&img.naturalWidth)ok();else{img.onload=ok;img.onerror=no;}}));}
-function motion(img){img.classList.remove('kb');if(reduce.matches)return;flip=-flip;
+function motion(img,s){img.classList.remove('kb','pan');img.style.removeProperty('width');if(reduce.matches)return;flip=-flip;
+  if(panning(s)){const r=stage.getBoundingClientRect(),w=Math.ceil(r.height*16/9),over=Math.max(0,w-r.width);
+    // full-width lateral pass so the whole room is seen; alternates direction
+    img.style.width=w+'px';img.style.setProperty('--p0',(flip>0?0:-over)+'px');img.style.setProperty('--p1',(flip>0?-over:0)+'px');
+    img.style.setProperty('--dur',hold(s)+FADE()*1.6+'ms');void img.offsetWidth;img.classList.add('pan');return;}
   // very light camera: 3–4% push with a 1% drift, alternating direction
   img.style.setProperty('--s0','1.035');img.style.setProperty('--s1','1.075');img.style.setProperty('--x0',(flip*0.6)+'%');img.style.setProperty('--x1',(-flip*0.6)+'%');
   img.style.setProperty('--dur',DUR()+FADE()*1.6+'ms');void img.offsetWidth;img.classList.add('kb');}
@@ -201,8 +221,8 @@ async function go(n,manual=false){if(n<0||n>=S.length)return;const t=++token;i=n
   $('status').textContent='';const timer=setTimeout(()=>{if(t===token)$('status').textContent='Loading…';},700);
   try{await load(back,S[n]);}catch(e){clearTimeout(timer);if(t===token){$('status').textContent='This image could not load. Skipping.';if(playing&&n<S.length-1)setTimeout(()=>go(n+1),800);}return;}
   clearTimeout(timer);if(t!==token)return;$('status').textContent='';
-  motion(back);back.classList.add('on');front.classList.remove('on');const old=front;front=back;back=old;
-  setTimeout(()=>{if(back!==front)back.classList.remove('kb');},FADE()+50);
+  motion(back,S[n]);back.classList.add('on');front.classList.remove('on');const old=front;front=back;back=old;startClock(n);
+  setTimeout(()=>{if(back!==front){back.classList.remove('kb','pan');back.style.removeProperty('width');}},FADE()+50);
   const nx=S[n+1];if(nx){const pre=new Image();pre.sizes=sizes();pre.srcset=srcset(nx.f);}
 }
 // the scene's own progress bar decides when to move on
@@ -211,8 +231,9 @@ $('segs').addEventListener('animationend',e=>{if(!playing||!e.target.closest('.s
 function begin(autoplay=true){if(started)return;started=true;body.classList.remove('idle');$('intro').classList.add('off');if(autoplay)setPlay(true);}
 function finish(){setPlay(false);segs.forEach(b=>{b.classList.add('done');b.classList.remove('now');});$('end').classList.remove('off');$('end-title').focus?.();}
 function toggle(){if(!started){begin(true);go(0);return;}if(!$('end').classList.contains('off')){replay();return;}setPlay(!playing);}
-function replay(){$('end').classList.add('off');setPlay(true);go(0);}
-function step(d){begin(false);if(!$('end').classList.contains('off')){$('end').classList.add('off');}setPlay(false);go(i+d,true);}
+function closeEnd(){$('end').classList.add('off');}
+function replay(){closeEnd();setPlay(true);go(0);}
+function step(d){begin(false);closeEnd();setPlay(false);go(i+d,true);}
 
 $('start').addEventListener('click',()=>{begin(true);go(0);});
 $('play').addEventListener('click',toggle);$('replay').addEventListener('click',replay);
@@ -230,7 +251,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)se
 addEventListener('resize',()=>{for(const im of [front,back])if(im.srcset)im.sizes=sizes();});
 
 // first frame sits ready behind the title card so the film opens without a wait
-load(front,S[0]).then(()=>{front.classList.add('on');motion(front);}).catch(()=>{});caption();paintSegs();
+load(front,S[0]).then(()=>{front.classList.add('on');motion(front,S[0]);}).catch(()=>{});caption();paintSegs();
 </script>
 </body>
 </html>
