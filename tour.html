@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://nasa7540.github.io/hassouna-portfolio/og.jpg"><meta property="og:url" content="https://nasa7540.github.io/hassouna-portfolio/tour.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%233d3029'/%3E%3Ctext x='32' y='43' font-family='Georgia' font-size='30' text-anchor='middle' fill='%23f4eee7'%3EDH%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="i18n.js?v=12232149"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="r/m/v2-44.jpg" imagesrcset="r/t/v2-44.jpg 720w, r/m/v2-44.jpg 1280w, r/v2-44.jpg 1920w" imagesizes="100vw">
 <style>
@@ -119,42 +119,51 @@ button{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .kb{animation:none}.layer{transform:none}
   .cap>*{transition:none}
 }
+
+/* Arabic */
+@font-face{font-family:Amiri;font-weight:400 500;font-display:swap;src:url(f/amiri-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:'Plex Arabic';font-weight:400 700;font-display:swap;src:url(f/ibm-plex-sans-arabic-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC}
+.lang{font-size:13px;padding:9px 12px;min-height:26px}.top-r{display:flex;align-items:center;gap:6px}.nav-ar{display:inline-block}
+html[lang=ar]{--serif:Amiri,'Cormorant Garamond',Georgia,serif;--sans:Manrope,'Plex Arabic',system-ui,sans-serif}
+html[lang=ar] body :not(.brand b){letter-spacing:0!important}html[lang=ar] em{font-style:normal!important}
+html[lang=ar] :is(.eyebrow,.brand span,.cap .room){font-size:14px}html[lang=ar] :is(.card h1,.card h2){line-height:1.3}html[lang=ar] .cap .name{line-height:1.4}
+html[dir=rtl] .nav-ar{transform:scaleX(-1)}
 </style>
 </head>
-<body class="idle paused">
+<body class="idle paused" data-title-en="A Walk Through Design — Hassouna Ahmed Babrish" data-title-ar="جولة في التصميم — حسونة أحمد بابريش">
 <div class="film" id="film">
   <header class="top">
-    <a class="brand" href="./"><b>DH</b><span>Hassouna Babrish</span></a>
-    <a class="back" href="./#work">← Portfolio</a>
+    <a class="brand" href="./"><b>DH</b><span data-t>Hassouna Babrish</span></a>
+    <div class="top-r"><button class="lang" type="button" aria-label="Switch to Arabic" data-ta="aria-label" data-t>العربية</button><a class="back" href="./#work"><span class="nav-ar">←</span> <span data-t>Portfolio</span></a></div>
   </header>
 
-  <main class="stage" id="stage" aria-roledescription="film" aria-label="Architectural film">
+  <main class="stage" id="stage" aria-roledescription="film" aria-label="Architectural film" data-ta="aria-label">
     <img class="layer" id="la" alt="" decoding="async">
     <img class="layer" id="lb" alt="" decoding="async">
     <section class="card" id="intro" aria-labelledby="intro-title">
-      <div class="eyebrow">Hassouna Ahmed Babrish<span class="wide"> · Interior Designer</span></div>
-      <h1 id="intro-title">A walk through <em>design</em></h1>
-      <p>Six projects · 18 scenes · <span id="runtime">1:21</span></p>
-      <button class="big-play" id="start" type="button"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z" fill="currentColor"/></svg>Play the film</button>
+      <div class="eyebrow"><span data-t>Hassouna Ahmed Babrish</span><span class="wide"> · <span data-t>Interior Designer</span></span></div>
+      <h1 id="intro-title" data-t>A walk through <em>design</em></h1>
+      <p><span data-t>Six projects</span> · <span data-t>18 scenes</span> · <span id="runtime">1:21</span></p>
+      <button class="big-play" id="start" type="button"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z" fill="currentColor"/></svg><span data-t>Play the film</span></button>
     </section>
     <section class="card off" id="end" aria-labelledby="end-title">
-      <div class="eyebrow">Interior Designer</div>
-      <h2 id="end-title">Hassouna Ahmed <em>Babrish</em></h2>
-      <p>Residential and commercial interiors, 3D visualization and technical packages.</p>
-      <div class="end-links"><a class="solid" href="./#work">Explore the portfolio</a><button type="button" id="replay">↻ Replay</button><a href="d/Hassouna_Babrish_CV.pdf" download>Download CV ↓</a></div>
+      <div class="eyebrow" data-t>Interior Designer</div>
+      <h2 id="end-title" data-t>Hassouna Ahmed <em>Babrish</em></h2>
+      <p data-t>Residential and commercial interiors, 3D visualization and technical packages.</p>
+      <div class="end-links"><a class="solid" href="./#work" data-t>Explore the portfolio</a><button type="button" id="replay">↻ <span data-t>Replay</span></button><a href="d/Hassouna_Babrish_CV.pdf" download><span data-t>Download CV</span> ↓</a></div>
     </section>
   </main>
 
   <footer class="band">
-    <div class="segs" id="segs" role="slider" tabindex="0" aria-label="Scene" aria-valuemin="1" aria-valuemax="18" aria-valuenow="1" aria-valuetext="Scene 1 of 18"></div>
+    <div class="segs" id="segs" dir="ltr" role="slider" tabindex="0" aria-label="Scene" aria-valuemin="1" aria-valuemax="18" aria-valuenow="1" aria-valuetext="Scene 1 of 18"></div>
     <div class="cap" id="cap" aria-live="polite"><span class="num" id="num">01</span><span class="name" id="name"></span><span class="room" id="room"></span></div>
-    <div class="ctrls">
+    <div class="ctrls" dir="ltr">
       <span class="time" id="time">01 / 18</span>
-      <button class="ib" id="prev" type="button" aria-label="Previous scene"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="ib" id="prev" type="button" aria-label="Previous scene" data-ta="aria-label"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button class="ib play" id="play" type="button" aria-label="Play"><svg viewBox="0 0 24 24" id="playicon"><path d="M8 5l12 7-12 7z"/></svg></button>
-      <button class="ib" id="next" type="button" aria-label="Next scene"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-      <button class="ib" id="frame" type="button" aria-label="Show the full frame" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M7 10v-1.5h2M17 14v1.5h-2"/></svg></button>
-      <button class="ib fs" id="fs" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <button class="ib" id="next" type="button" aria-label="Next scene" data-ta="aria-label"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="ib" id="frame" type="button" aria-label="Show the full frame" data-ta="aria-label" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M7 10v-1.5h2M17 14v1.5h-2"/></svg></button>
+      <button class="ib fs" id="fs" type="button" aria-label="Full screen" data-ta="aria-label"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
     </div>
     <span class="status" id="status" role="status"></span>
   </footer>
@@ -201,15 +210,15 @@ strip.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowUp:1,ArrowLeft:-
   if(n!==null){e.preventDefault();e.stopPropagation();setPlay(false);jump(n);}});
 
 function caption(){const s=S[i],p=P[s.pi];const c=$('cap');c.classList.add('swap');
-  setTimeout(()=>{$('num').textContent=pad(s.pi+1);$('name').textContent=p.name;$('room').textContent=`${s.room} · ${p.style}`;c.classList.remove('swap');},reduce.matches?0:220);
-  $('time').textContent=`${pad(i+1)} / ${S.length}`;strip.setAttribute('aria-valuenow',i+1);strip.setAttribute('aria-valuetext',`Scene ${i+1} of ${S.length}: ${p.name}, ${s.room}`);$('prev').disabled=i===0;$('next').disabled=i===S.length-1;}
+  setTimeout(()=>{$('num').textContent=pad(s.pi+1);$('name').textContent=TR(p.name);$('room').textContent=`${TR(s.room)} · ${TR(p.style)}`;c.classList.remove('swap');},reduce.matches?0:220);
+  $('time').textContent=`${pad(i+1)} / ${S.length}`;strip.setAttribute('aria-valuenow',i+1);strip.setAttribute('aria-valuetext',`${TR('Scene')} ${i+1} / ${S.length}: ${TR(p.name)}, ${TR(s.room)}`);$('prev').disabled=i===0;$('next').disabled=i===S.length-1;}
 function paintSegs(){segs.forEach((b,n)=>{b.classList.toggle('done',n<i);b.classList.remove('now');b.setAttribute('aria-current',String(n===i));});
   segs[i].style.setProperty('--dur',hold(S[i])+FADE()+'ms'); segs[i].classList.add('now','wait');}
 function startClock(n){const b=segs[n];if(!b.classList.contains('now'))return;b.classList.remove('wait');void b.offsetWidth;}
-function setPlay(on){playing=on;body.classList.toggle('paused',!on);$('play').setAttribute('aria-label',on?'Pause':'Play');
+function setPlay(on){playing=on;body.classList.toggle('paused',!on);$('play').setAttribute('aria-label',TR(on?'Pause':'Play'));
   $('playicon').innerHTML=on?'<path d="M8 5h3v14H8zM13 5h3v14h-3z"/>':'<path d="M8 5l12 7-12 7z"/>';$('cap').setAttribute('aria-live',on?'off':'polite');}
 
-function load(img,s){img.sizes=sizes();img.srcset=srcset(s.f);img.src=`r/m/${s.f}.jpg`;img.alt=`${P[s.pi].name} — ${s.room}`;img.style.setProperty('--fx',s.fx+'%');
+function load(img,s){img.sizes=sizes();img.srcset=srcset(s.f);img.src=`r/m/${s.f}.jpg`;img.alt=`${TR(P[s.pi].name)} — ${TR(s.room)}`;img.style.setProperty('--fx',s.fx+'%');
   return (img.decode?img.decode():new Promise((ok,no)=>{img.onload=ok;img.onerror=no;})).catch(()=>new Promise((ok,no)=>{if(img.complete&&img.naturalWidth)ok();else{img.onload=ok;img.onerror=no;}}));}
 function motion(img,s){img.classList.remove('kb','pan','fit');img.style.removeProperty('width');
   // reduced motion on a phone: wide rooms are shown whole and still instead of travelled across
@@ -223,8 +232,8 @@ function motion(img,s){img.classList.remove('kb','pan','fit');img.style.removePr
   img.style.setProperty('--dur',DUR()+FADE()*1.6+'ms');void img.offsetWidth;img.classList.add('kb');}
 
 async function go(n,manual=false){if(n<0||n>=S.length)return;const t=++token;i=n;caption();paintSegs();
-  $('status').textContent='';const timer=setTimeout(()=>{if(t===token)$('status').textContent='Loading…';},700);
-  try{await load(back,S[n]);}catch(e){clearTimeout(timer);if(t===token){$('status').textContent='This image could not load. Skipping.';if(playing&&n<S.length-1)setTimeout(()=>go(n+1),800);}return;}
+  $('status').textContent='';const timer=setTimeout(()=>{if(t===token)$('status').textContent=TR('Loading…');},700);
+  try{await load(back,S[n]);}catch(e){clearTimeout(timer);if(t===token){$('status').textContent=TR('This image could not load. Skipping.');if(playing&&n<S.length-1)setTimeout(()=>go(n+1),800);}return;}
   clearTimeout(timer);if(t!==token)return;$('status').textContent='';
   motion(back,S[n]);back.classList.add('on');front.classList.remove('on');const old=front;front=back;back=old;startClock(n);
   setTimeout(()=>{if(back!==front){back.classList.remove('kb','pan');back.style.removeProperty('width');}},FADE()+50);
@@ -243,7 +252,7 @@ function step(d){begin(false);closeEnd();setPlay(false);go(i+d,true);}
 $('start').addEventListener('click',()=>{begin(true);go(0);});
 $('play').addEventListener('click',toggle);$('replay').addEventListener('click',replay);
 $('prev').addEventListener('click',()=>step(-1));$('next').addEventListener('click',()=>step(1));
-$('frame').addEventListener('click',()=>{const on=stage.classList.toggle('contain');$('frame').setAttribute('aria-pressed',String(on));$('frame').setAttribute('aria-label',on?'Fill the screen':'Show the full frame');});
+$('frame').addEventListener('click',()=>{const on=stage.classList.toggle('contain');$('frame').setAttribute('aria-pressed',String(on));$('frame').setAttribute('aria-label',TR(on?'Fill the screen':'Show the full frame'));});
 const fsOk=document.fullscreenEnabled||document.webkitFullscreenEnabled;if(!fsOk)$('fs').style.display='none';
 $('fs').addEventListener('click',()=>{const el=$('film');if(document.fullscreenElement||document.webkitFullscreenElement)(document.exitFullscreen||document.webkitExitFullscreen).call(document);else (el.requestFullscreen||el.webkitRequestFullscreen).call(el);});
 document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;
@@ -257,6 +266,7 @@ addEventListener('resize',()=>{for(const im of [front,back])if(im.srcset)im.size
 
 // first frame sits ready behind the title card so the film opens without a wait
 load(front,S[0]).then(()=>{front.classList.add('on');motion(front,S[0]);}).catch(()=>{});caption();paintSegs();
+addEventListener('langchange',caption);
 </script>
 </body>
 </html>

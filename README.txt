@@ -9,3 +9,7 @@ Static site, no build step.
 Technical package (working drawings, sections, BOQs, materials):
 put files in d/<project-id>/ and list them in DOCS inside data.js. The section appears on that project automatically.
 3D walkthroughs: baked .glb models go in models/ (see models/README.txt).
+
+Entrance (entrance.js / entrance.css, images in e/): drawn live in WebGL from the original renders; falls back to plain images.
+Languages (i18n.js): Arabic on Arabic devices, English elsewhere; header button switches; ?lang=ar or ?lang=en forces one.
+Bump the ?v= number in index.html and tour.html whenever a script or stylesheet changes.
