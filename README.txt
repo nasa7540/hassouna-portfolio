@@ -13,3 +13,9 @@ put files in d/<project-id>/ and list them in DOCS inside data.js. The section a
 Entrance (entrance.js / entrance.css, images in e/): drawn live in WebGL from the original renders; falls back to plain images.
 Languages (i18n.js): Arabic on Arabic devices, English elsewhere; header button switches; ?lang=ar or ?lang=en forces one.
 Bump the ?v= number in index.html and tour.html whenever a script or stylesheet changes.
+
+3D room (room/)
+- room/ is a stand-alone page: the Villa 01 master suite, built from Hassouna's own SketchUp file. The "Walk in 3D" button at the top of the entrance opens it.
+- Text is in i18n.js like the rest of the site. room.js holds the byte sizes of the room files (SIZE); update them if a file is replaced, they drive the loading bar.
+- room/lib is three.js 0.170 (MIT licence, three-LICENSE.txt), hosted here so the page needs no outside server.
+- The ceiling chandelier was rebuilt from her renders because it is not in the SketchUp file.
