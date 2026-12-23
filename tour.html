@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://nasa7540.github.io/hassouna-portfolio/og.jpg"><meta property="og:url" content="https://nasa7540.github.io/hassouna-portfolio/tour.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%233d3029'/%3E%3Ctext x='32' y='43' font-family='Georgia' font-size='30' text-anchor='middle' fill='%23f4eee7'%3EDH%3C/text%3E%3C/svg%3E">
-<script src="i18n.js?v=12232149"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="i18n.js?v=12232200"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="r/m/v2-44.jpg" imagesrcset="r/t/v2-44.jpg 720w, r/m/v2-44.jpg 1280w, r/v2-44.jpg 1920w" imagesizes="100vw">
 <style>
@@ -155,7 +155,7 @@ html[dir=rtl] .nav-ar{transform:scaleX(-1)}
   </main>
 
   <footer class="band">
-    <div class="segs" id="segs" dir="ltr" role="slider" tabindex="0" aria-label="Scene" aria-valuemin="1" aria-valuemax="18" aria-valuenow="1" aria-valuetext="Scene 1 of 18"></div>
+    <div class="segs" id="segs" dir="ltr" role="slider" tabindex="0" aria-label="Scene" data-ta="aria-label" aria-valuemin="1" aria-valuemax="18" aria-valuenow="1" aria-valuetext="Scene 1 of 18"></div>
     <div class="cap" id="cap" aria-live="polite"><span class="num" id="num">01</span><span class="name" id="name"></span><span class="room" id="room"></span></div>
     <div class="ctrls" dir="ltr">
       <span class="time" id="time">01 / 18</span>
@@ -266,7 +266,7 @@ addEventListener('resize',()=>{for(const im of [front,back])if(im.srcset)im.size
 
 // first frame sits ready behind the title card so the film opens without a wait
 load(front,S[0]).then(()=>{front.classList.add('on');motion(front,S[0]);}).catch(()=>{});caption();paintSegs();
-addEventListener('langchange',caption);
+addEventListener('langchange',()=>{caption();setPlay(playing);});
 </script>
 </body>
 </html>

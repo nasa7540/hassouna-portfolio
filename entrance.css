@@ -27,8 +27,10 @@
 .role{font:500 max(11px,calc(12.6*var(--u)))/1 var(--ui);letter-spacing:.29em;margin:calc(19*var(--uy)) 0 calc(27*var(--uy));text-transform:uppercase;padding-inline-start:.29em;color:#5d4639}
 .arches{display:flex;align-items:flex-end;gap:calc(53*var(--ux))}
 .arch{display:block;text-align:center;width:calc(284*var(--ux));border-radius:12px}.arch.mid{width:calc(334*var(--ux))}
-.hole{display:block;height:calc(376*var(--uy));border-radius:999px 999px 0 0;overflow:hidden;position:relative;box-shadow:0 0 0 1px #cfc3ac,inset 0 0 0 calc(15*var(--u)) #c0b397}.mid .hole{height:calc(443*var(--uy))}
-.hole img{width:100%;height:100%;object-fit:cover;object-position:var(--f,50%) 50%;position:relative;z-index:-1}
+.hole{display:block;height:calc(376*var(--uy));border-radius:999px 999px 0 0;overflow:hidden;position:relative;box-shadow:0 0 0 1px #d8ccb6,0 2px 18px #5a45271f}.mid .hole{height:calc(443*var(--uy))}
+.hole img{width:100%;height:100%;object-fit:cover;object-position:var(--f,50%) 50%;}
+#entrance:not(.gl) #replay{visibility:hidden}
+.hole::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 calc(5*var(--u)) #f6eddd,inset 0 0 0 calc(6.5*var(--u)) #fff6e4,inset calc(3*var(--u)) calc(4*var(--u)) calc(14*var(--u)) calc(14*var(--u)) #a99c82}
 .gl .hole{box-shadow:none;border-radius:0;visibility:hidden}
 .lab{display:block;font:500 max(17px,calc(31*var(--u)))/1.2 'Cormorant Garamond',Georgia,serif;margin-top:calc(18*var(--uy));letter-spacing:-.01em}
 .lab i{font:400 .62em/1 var(--ui);margin-inline-start:.35em;vertical-align:.28em;transition:transform .3s;display:inline-block}.arch:hover .lab i{transform:translate(2px,-2px)}
